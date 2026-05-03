@@ -17,3 +17,13 @@ BRAINTREE_PUBLIC_KEY=your_braintree_public_key<br/>
 BRAINTREE_PRIVATE_KEY=your_braintree_private_key<br/>
 NODE_ENV_CUSTOM=devolopment/production<br/>
 SERVER_URL=your_server_url
+
+# Run with Docker
+
+```bash
+docker compose up --build
+```
+
+- Client: http://localhost:5173
+- API: http://localhost:8000
+- MongoDB: localhost:27017

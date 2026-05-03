@@ -1,13 +1,14 @@
 import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import PackageCard from "./PackageCard";
 
 const Search = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const [sideBarSearchData, setSideBarSearchData] = useState({
     searchTerm: "",
     offer: false,
-    sort: "created_at",
+    sort: "packagePrice",
     order: "desc",
   });
   const [loading, setLoading] = useState(false);
@@ -26,7 +27,7 @@ const Search = () => {
       setSideBarSearchData({
         searchTerm: searchTermFromUrl || "",
         offer: offerFromUrl === "true" ? true : false,
-        sort: sortFromUrl || "created_at",
+        sort: sortFromUrl || "packagePrice",
         order: orderFromUrl || "desc",
       });
     }
@@ -52,6 +53,19 @@ const Search = () => {
     fetchAllPackages();
   }, [location.search]);
 
+  const selectedSortOrder = `${sideBarSearchData.sort}_${sideBarSearchData.order}`;
+  const allowedSortOrderValues = new Set([
+    "packagePrice_desc",
+    "packagePrice_asc",
+    "packageRating_desc",
+    "packageTotalRatings_desc",
+    "createdAt_desc",
+    "createdAt_asc",
+  ]);
+  const sortOrderValue = allowedSortOrderValues.has(selectedSortOrder)
+    ? selectedSortOrder
+    : "packagePrice_desc";
+
   const handleChange = (e) => {
     if (e.target.id === "searchTerm") {
       setSideBarSearchData({
@@ -67,7 +81,7 @@ const Search = () => {
       });
     }
     if (e.target.id === "sort_order") {
-      const sort = e.target.value.split("_")[0] || "created_at";
+      const sort = e.target.value.split("_")[0] || "packagePrice";
 
       const order = e.target.value.split("_")[1] || "desc";
 
@@ -133,7 +147,7 @@ const Search = () => {
             <label className="font-semibold">Sort:</label>
             <select
               onChange={handleChange}
-              defaultValue={"created_at_desc"}
+              value={sortOrderValue}
               id="sort_order"
               className="p-3 border rounded-lg"
             >
