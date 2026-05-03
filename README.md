@@ -27,3 +27,15 @@ docker compose up --build
 - Client: http://localhost:5173
 - API: http://localhost:8000
 - MongoDB: localhost:27017
+
+## Seed sample packages (optional)
+
+```bash
+docker compose exec backend node backend/scripts/seedPackages.js
+```
+
+Re-seed (clears existing packages):
+
+```bash
+docker compose exec backend node backend/scripts/seedPackages.js --force
+```
